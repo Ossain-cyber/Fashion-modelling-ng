@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Elite Collective — Fashion Portfolio (Prototype)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#c9a14b;
+    --bg-dark:#050507;
+    --panel:#0f0f10;
+    --muted:#bdbdbd;
+    --white:#ffffff;
+    --glass: rgba(255,255,255,0.04);
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    background:linear-gradient(180deg,#020203 0%, #0b0b0d 100%);
+    color:var(--muted);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+
+  /* TOP MARQUEE */
+  .proto-wrap{
+    background:transparent;
+    border-bottom:1px solid rgba(201,161,75,0.08);
+  }
+  .marquee{
+    background:#080708;
+    color:var(--gold);
+    padding:9px 0;
+    font-weight:700;
+    letter-spacing:0.6px;
+    font-size:13px;
+  }
+  .marquee marquee{padding-left:12px}
+
+  /* NAV */
+  header.site-head{
+    position:sticky;
+    top:0;
+    z-index:40;
+    backdrop-filter: blur(6px);
+    background: linear-gradient(180deg, rgba(6,6,6,0.65), rgba(6,6,6,0.45));
+    border-bottom:1px solid rgba(255,255,255,0.02);
+  }
+  .nav{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    gap:18px;
+    align-items:center;
+    padding:14px 20px;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .logo {
+    width:48px;height:48px;border-radius:8px;
+    background:linear-gradient(135deg,var(--gold),#f0d78a);
+    display:inline-grid;place-items:center;color:#050505;font-weight:700;font-family:Playfair Display,serif;
+    box-shadow:0 6px 20px rgba(201,161,75,0.12);
+  }
+  .brand h1{font-family:Playfair Display,serif;color:var(--white);font-size:18px;margin:0;}
+  nav.links{display:flex;gap:14px;align-items:center}
+  nav.links a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+  nav.links a:hover{color:var(--white);background:var(--glass)}
+  .cta{
+    background:var(--gold);color:#050505;padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none;
+    box-shadow:0 6px 18px rgba(201,161,75,0.12);
+  }
+
+  /* HERO / SLIDESHOW */
+  .hero{
+    max-width:1400px;margin:28px auto 20px;padding:0 20px;
+  }
+  .slideshow{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.1));
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  }
+  .slides{
+    position:relative;
+    width:100%;
+    height:68vh;
+    min-height:420px;
+    display:grid;
+    place-items:center;
+    background:#0a0a0a;
+  }
+  .slide{
+    position:absolute;inset:0;opacity:0;transform:scale(1.02);transition:opacity .5s ease,transform .6s ease;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .slide.active{opacity:1;transform:scale(1)}
+  .slide img{
+    width:auto;height:100%;max-height:100%;object-fit:cover;border-radius:0;
+    box-shadow: inset 0 0 180px rgba(0,0,0,0.25);
+  }
+  .slide .meta{
+    position:absolute;left:40px;bottom:36px;color:var(--white);text-shadow:0 8px 28px rgba(0,0,0,0.6);
+  }
+  .meta h2{font-family:Playfair Display,serif;color:var(--white);margin:0 0 6px;font-size:34px}
+  .meta p{margin:0;color:var(--muted);opacity:0.95}
+
+  /* controls */
+  .controls{
+    position:absolute;left:12px;right:12px;top:0;bottom:0;pointer-events:none;
+    display:flex;justify-content:space-between;align-items:center;padding:12px;
+  }
+  .btn{
+    pointer-events:all;
+    background:rgba(10,10,10,0.55);border:1px solid rgba(255,255,255,0.04);
+    color:var(--gold);width:56px;height:56px;border-radius:10px;display:grid;place-items:center;
+    cursor:pointer;font-size:22px;backdrop-filter: blur(4px);
+    transition:transform .15s ease, background .15s;
+  }
+  .btn:hover{transform:translateY(-4px);background:rgba(255,255,255,0.04)}
+  .dots{
+    position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:8px;padding:6px 10px;border-radius:999px;
+    background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.45));
+  }
+  .dot{
+    width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.15);cursor:pointer;border:1px solid rgba(0,0,0,0.3)
+  }
+  .dot.active{background:var(--gold);box-shadow:0 6px 18px rgba(201,161,75,0.14)}
+
+  /* PAGE SECTIONS */
+  .section{
+    max-width:1200px;margin:48px auto;padding:0 20px;
+  }
+  .two-col{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.02)}
+  h3{color:var(--gold);font-family:Playfair Display,serif;margin:6px 0 12px;font-size:20px}
+  p.lead{color:#e6e6e6;margin:0 0 12px}
+
+  /* gallery */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+  }
+  .gcard{position:relative;border-radius:10px;overflow:hidden;background:#0b0b0b}
+  .gcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease;}
+  .gcard:hover img{transform:scale(1.04)}
+  .gmeta{position:absolute;left:12px;bottom:12px;color:var(--white);padding:6px 8px;background:linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.2));border-radius:6px;font-weight:600}
+
+  /* footer */
+  footer{padding:28px 20px;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:40px}
+
+  /* responsive */
+  @media (max-width:980px){ .two-col{grid-template-columns:1fr} .meta h2{font-size:26px} .slides{height:58vh;min-height:320px} .slide img{height:100%;width:auto} }
+  @media (max-width:640px){
+    .meta{left:18px;bottom:18px}
+    .meta h2{font-size:20px}
+    .brand h1{font-size:16px}
+    .logo{width:42px;height:42px}
+    .slides{height:52vh;min-height:260px}
+    .btn{width:46px;height:46px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- marquee -->
+  <div class="proto-wrap">
+    <div class="marquee"><marquee behavior="scroll" direction="left">⚠ THIS IS A PROTOTYPE — Elite Collective — For demo & preview only ⚠</marquee></div>
+  </div>
+
+  <!-- header -->
+  <header class="site-head" role="banner">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">EC</div>
+        <div>
+          <h1>Elite Collective</h1>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Boutique model management & editorial</div>
+        </div>
+      </div>
+
+      <nav class="links" role="navigation" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Models</a>
+        <a href="#services">Services</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / SLIDESHOW -->
+  <main id="home" class="hero">
+    <div class="slideshow" aria-roledescription="carousel" aria-label="Featured models">
+      <div class="slides" id="slidesContainer">
+        <!-- 20 images: mixture vertical & horizontal from Unsplash (free to use) -->
+        <!-- Slide 1 (vertical) -->
+        <div class="slide active" data-index="0">
+          <img src="https://images.unsplash.com/photo-1520975913387-f75b6f8d9d1d?auto=format&fit=crop&w=1200&q=80" alt="Editorial model 1">
+          <div class="meta"><h2>Editorial — Anastasia</h2><p>High-fashion editorial photograph, studio light.</p></div>
+        </div>
+        <div class="slide" data-index="1">
+          <img src="https://images.unsplash.com/photo-1503249012755-8f6f9f2c8f9a?auto=format&fit=crop&w=1200&q=80" alt="Editorial model 2">
+          <div class="meta"><h2>Runway — Lila</h2><p>Poised, runway-ready silhouette.</p></div>
+        </div>
+        <div class="slide" data-index="2">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="Model 3">
+          <div class="meta"><h2>Studio — Camille</h2><p>Clean studio portrait with refined pose.</p></div>
+        </div>
+        <div class="slide" data-index="3">
+          <img src="https://images.unsplash.com/photo-1496317899792-9d7dbcd928a1?auto=format&fit=crop&w=1200&q=80" alt="Model 4">
+          <div class="meta"><h2>Fashion — Mireille</h2><p>Classic editorial composition.</p></div>
+        </div>
+        <div class="slide" data-index="4">
+          <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=900&q=80" alt="Model 5">
+          <div class="meta"><h2>Avant-garde — Sora</h2><p>Art-forward fashion portrait.</p></div>
+        </div>
+        <div class="slide" data-index="5">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="Model 6">
+          <div class="meta"><h2>Editorial — Naya</h2><p>Minimal, sculptural lines.</p></div>
+        </div>
+        <div class="slide" data-index="6">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80" alt="Model 7">
+          <div class="meta"><h2>Runway — Elise</h2><p>Strong silhouette, editorial energy.</p></div>
+        </div>
+        <div class="slide" data-index="7">
+          <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1200&q=80" alt="Model 8">
+          <div class="meta"><h2>Portrait — Irina</h2><p>Soft lighting, high-fashion presence.</p></div>
+        </div>
+        <div class="slide" data-index="8">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80" alt="Model 9">
+          <div class="meta"><h2>Studio — Hana</h2><p>Elegant editorial portrait.</p></div>
+        </div>
+        <div class="slide" data-index="9">
+          <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1200&q=80" alt="Model 10">
+          <div class="meta"><h2>Fashion — Zoe</h2><p>Street-meets-runway mood.</p></div>
+        </div>
+        <div class="slide" data-index="10">
+          <img src="https://images.unsplash.com/photo-1520975913386-9f0b7b9a0b50?auto=format&fit=crop&w=1200&q=80" alt="Model 11">
+          <div class="meta"><h2>Editorial — Lianne</h2><p>Delicate contrasts & pose.</p></div>
+        </div>
+        <div class="slide" data-index="11">
+          <img src="https://images.unsplash.com/photo-1531123414780-f8f40e72a55d?auto=format&fit=crop&w=1200&q=80" alt="Model 12">
+          <div class="meta"><h2>Runway — Kira</h2><p>Angular, poised silhouette.</p></div>
+        </div>
+        <div class="slide" data-index="12">
+          <img src="https://images.unsplash.com/photo-1516684669134-de6b3ab4cc7f?auto=format&fit=crop&w=1200&q=80" alt="Model 13">
+          <div class="meta"><h2>Portrait — Ana</h2><p>Soft shadows & refined styling.</p></div>
+        </div>
+        <div class="slide" data-index="13">
+          <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1200&q=80" alt="Model 14">
+          <div class="meta"><h2>Editorial — Moria</h2><p>High-fashion editorial feel.</p></div>
+        </div>
+        <div class="slide" data-index="14">
+          <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1200&q=80" alt="Model 15">
+          <div class="meta"><h2>Studio — Lea</h2><p>Elegant profile shot.</p></div>
+        </div>
+        <div class="slide" data-index="15">
+          <img src="https://images.unsplash.com/photo-1520975922321-2f7f1b1d7b6a?auto=format&fit=crop&w=1200&q=80" alt="Model 16">
+          <div class="meta"><h2>Runway — Noor</h2><p>Strong editorial temperament.</p></div>
+        </div>
+        <div class="slide" data-index="16">
+          <img src="https://images.unsplash.com/photo-1520975913385-6e1a8b6d7b3c?auto=format&fit=crop&w=1200&q=80" alt="Model 17">
+          <div class="meta"><h2>Fashion — Suki</h2><p>High-contrast, modern styling.</p></div>
+        </div>
+        <div class="slide" data-index="17">
+          <img src="https://images.unsplash.com/photo-1520975922088-57e6b3b3a2f5?auto=format&fit=crop&w=1200&q=80" alt="Model 18">
+          <div class="meta"><h2>Portrait — Yara</h2><p>Minimal elegance, editorial pose.</p></div>
+        </div>
+        <div class="slide" data-index="18">
+          <img src="https://images.unsplash.com/photo-1520975913388-4b5c6f4f6b7a?auto=format&fit=crop&w=1200&q=80" alt="Model 19">
+          <div class="meta"><h2>Editorial — Kaia</h2><p>Avant-garde fashion still.</p></div>
+        </div>
+        <div class="slide" data-index="19">
+          <img src="https://images.unsplash.com/photo-1520975979245-8df4a0d6b3b1?auto=format&fit=crop&w=1200&q=80" alt="Model 20">
+          <div class="meta"><h2>Showcase — Iris</h2><p>Bold, editorial energy.</p></div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls" role="group" aria-label="Slideshow controls">
+        <button class="btn" id="prevBtn" aria-label="Previous slide">&#10094;</button>
+        <button class="btn" id="nextBtn" aria-label="Next slide">&#10095;</button>
+      </div>
+
+      <!-- Dots -->
+      <div class="dots" id="dotsWrap" aria-hidden="false" style="bottom:18px">
+        <!-- dots populated by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ABOUT + SERVICES -->
+  <section id="about" class="section">
+    <div class="two-col">
+      <div class="card">
+        <h3>About Elite Collective</h3>
+        <p class="lead">Elite Collective is a boutique model management and editorial house. We curate talent for runway, editorial and commercial projects — offering a refined roster and hands-on direction.</p>
+        <p>Our portfolio focuses on modern, high-fashion aesthetics. This prototype shows a ready-to-deploy layout with model showcases, editorial highlights and a gallery for casting.</p>
+        <p style="margin-top:12px"><a class="cta" href="#contact" style="text-decoration:none;">Discover Collection</a></p>
+      </div>
+
+      <aside class="card">
+        <h3>Services</h3>
+        <ul style="list-style:none;padding:0;margin:8px 0 0;color:var(--muted);line-height:1.8">
+          <li>• Model Representation & Career Development</li>
+          <li>• Editorial & Campaign Casting</li>
+          <li>• Runway & Show Production</li>
+          <li>• Portfolio Direction & Creative Styling</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- GALLERY grid -->
+  <section id="gallery" class="section">
+    <h3 style="margin-bottom:12px">Models Gallery</h3>
+    <div class="gallery">
+      <!-- gallery uses many of the same image URLs (vertical/horizontal mix) -->
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1520975913387-f75b6f8d9d1d?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Anastasia</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1503249012755-8f6f9f2c8f9a?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Lila</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Camille</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1496317899792-9d7dbcd928a1?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Mireille</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Sora</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Naya</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Elise</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Irina</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Hana</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Zoe</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1520975913386-9f0b7b9a0b50?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Lianne</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1531123414780-f8f40e72a55d?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Kira</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1516684669134-de6b3ab4cc7f?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Ana</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Moria</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Lea</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1520975922321-2f7f1b1d7b6a?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Noor</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1520975913385-6e1a8b6d7b3c?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Suki</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1520975922088-57e6b3b3a2f5?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Yara</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1520975913388-4b5c6f4f6b7a?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Kaia</div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1520975979245-8df4a0d6b3b1?auto=format&fit=crop&w=800&q=80" alt=""><div class="gmeta">Iris</div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="card">
+      <h3>Contact</h3>
+      <p class="lead">Interested in booking or representation? Use the email below.</p>
+      <p style="color:#e6e6e6"><strong>Email:</strong> hussainadedamolalawal@gmail.com</p>
+      <p style="margin-top:10px"><a href="#gallery" class="cta" style="text-decoration:none;">View Roster</a></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="max-width:900px;margin:auto;font-size:14px;color:rgba(255,255,255,0.6)">
+      © <span id="year"></span> Elite Collective — Prototype. All imagery from free photo providers for demo purposes.
+    </div>
+  </footer>
+
+<script>
+  // slideshow manual-only logic (no autoplay)
+  (function(){
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsWrap = document.getElementById('dotsWrap');
+    const prev = document.getElementById('prevBtn');
+    const next = document.getElementById('nextBtn');
+    let current = 0;
+
+    // build dots
+    slides.forEach((s,i)=>{
+      const d = document.createElement('div');
+      d.className='dot' + (i===0?' active':'');
+      d.setAttribute('data-i', i);
+      d.setAttribute('role','button');
+      d.setAttribute('aria-label','Go to slide '+(i+1));
+      d.addEventListener('click', ()=> goTo(i));
+      dotsWrap.appendChild(d);
+    });
+
+    function update(){
+      slides.forEach((s,i)=> s.classList.toggle('active', i===current));
+      const dots = dotsWrap.querySelectorAll('.dot');
+      dots.forEach((d,i)=> d.classList.toggle('active', i===current));
+      // accessibility
+      slides.forEach((s,i)=> s.setAttribute('aria-hidden', i===current ? 'false' : 'true'));
+    }
+
+    function goTo(i){
+      current = (i + slides.length) % slides.length;
+      update();
+    }
+    function nextSlide(){ goTo(current+1) }
+    function prevSlide(){ goTo(current-1) }
+
+    prev.addEventListener('click', prevSlide);
+    next.addEventListener('click', nextSlide);
+
+    // keyboard nav
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowLeft') prevSlide();
+      if(e.key === 'ArrowRight') nextSlide();
+    });
+
+    // initial
+    update();
+
+    // make slides responsive: ensure images fit center
+    window.addEventListener('resize', ()=> { /* no-op placeholder in case of future needs */ });
+
+    // fill year
+    document.getElementById('year').innerText = new Date().getFullYear();
+  })();
+</script>
+
+</body>
+</html>
